@@ -1,0 +1,29 @@
+@startuml
+actor User
+participant ConsoleApp
+participant TaskService
+participant TaskListService
+participant ListRepository
+participant TaskRepository
+User -> ConsoleApp: choose add task(listId, data)
+ConsoleApp -> TaskService: add(ownerId, listId, title, priority, dueDate)
+TaskService -> TaskListService: owned(ownerId, listId)
+TaskListService -> ListRepository: findById(listId)
+ListRepository --> TaskListService: Optional<TaskList>
+TaskListService --> TaskService: owned list / not found
+alt list missing or belongs to another user
+ TaskService --> ConsoleApp: ServiceException("مورد یافت نشد")
+ ConsoleApp --> User: show error
+else list belongs to user
+ TaskService -> TaskService: validate title, priority, due date
+ alt invalid data
+  TaskService --> ConsoleApp: ServiceException
+  ConsoleApp --> User: show validation error
+ else valid data
+  TaskService -> TaskRepository: save(new incomplete Task)
+  TaskRepository --> TaskService: saved Task
+  TaskService --> ConsoleApp: Task ID
+  ConsoleApp --> User: show generated ID
+ end
+end
+@enduml

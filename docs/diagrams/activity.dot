@@ -1,0 +1,4 @@
+digraph G{graph[fontname="DejaVu Sans",nodesep=0.3];node[fontname="DejaVu Sans",fontsize=11,shape=box];edge[fontname="DejaVu Sans",fontsize=10]; node[style=rounded];
+ s[shape=circle,label="",style=filled,fillcolor=black,width=.2];e[shape=doublecircle,label="",style=filled,fillcolor=black,width=.15];
+ d1[shape=diamond,label="فهرست متعلق به کاربر است؟"];d2[shape=diamond,label="داده‌ها معتبرند؟"];
+ s->"انتخاب فهرست"->d1;d1->"ورود عنوان، اولویت، مهلت"[label="بله"];d1->"مورد یافت نشد"[label="خیر"];"ورود عنوان، اولویت، مهلت"->d2;d2->"ذخیره کار و نمایش شناسه"[label="بله"];d2->"نمایش خطا"[label="خیر"];{"مورد یافت نشد" "ذخیره کار و نمایش شناسه" "نمایش خطا"}->e;}

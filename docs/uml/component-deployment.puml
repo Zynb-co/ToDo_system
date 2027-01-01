@@ -1,0 +1,15 @@
+@startuml
+package "CLI Layer" { [ConsoleApp] }
+package "Service Layer" { [AccountService]; [TaskListService]; [TaskService]; [PasswordHasher] }
+package "Repository Layer" { interface UserRepository; interface ListRepository; interface TaskRepository; [InMemoryUserRepository]; [InMemoryListRepository]; [InMemoryTaskRepository] }
+database "In-memory Maps" as Store
+[ConsoleApp] --> [AccountService]
+[ConsoleApp] --> [TaskListService]
+[ConsoleApp] --> [TaskService]
+[AccountService] --> UserRepository
+[TaskListService] --> ListRepository
+[TaskService] --> TaskRepository
+[InMemoryUserRepository] --> Store
+[InMemoryListRepository] --> Store
+[InMemoryTaskRepository] --> Store
+@enduml

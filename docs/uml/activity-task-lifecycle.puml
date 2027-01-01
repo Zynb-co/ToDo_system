@@ -1,0 +1,19 @@
+@startuml
+start
+:User selects a list;
+:Service checks ownership;
+if (List belongs to user?) then (yes)
+ :User enters task data;
+ :Validate title, priority and due date;
+ if (Data valid?) then (yes)
+  :Save incomplete task;
+  :Show generated task ID;
+ else (no)
+  :Show validation error;
+  :Keep stored data unchanged;
+ endif
+else (no)
+ :Show "Not found";
+endif
+stop
+@enduml

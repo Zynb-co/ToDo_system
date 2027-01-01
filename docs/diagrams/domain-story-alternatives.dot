@@ -1,0 +1,4 @@
+digraph G{graph[fontname="DejaVu Sans",nodesep=0.3];node[fontname="DejaVu Sans",fontsize=11,shape=box];edge[fontname="DejaVu Sans",fontsize=10]; rankdir=LR;node[width=2.2];
+ a1[label="۱. نام تکراری یا رمز کوتاه"];b1[label="رد ثبت‌نام"];a1->b1;a2[label="۲. اطلاعات نادرست"];b2[label="پیام خطا؛ مهمان می‌ماند"];a2->b2;
+ a3[label="۴ تا ۱۱. ورودی نامعتبر"];b3[label="پیام خطا؛ بدون تغییر داده"];a3->b3;a4[label="۶. فهرست غیرخالی"];b4[label="رد حذف با ذکر دلیل"];a4->b4;
+ a5[label="۵ تا ۱۱. شناسه ناموجود یا بیگانه"];b5[label="مورد یافت نشد"];a5->b5;a6[label="۱۰. وضعیت تکراری"];b6[label="رد درخواست"];a6->b6;a7[label="۱۱. انصراف"];b7[label="کار باقی می‌ماند"];a7->b7;}

@@ -1,0 +1,5 @@
+digraph G{graph[fontname="DejaVu Sans",nodesep=0.3];node[fontname="DejaVu Sans",fontsize=11,shape=box];edge[fontname="DejaVu Sans",fontsize=10]; rankdir=LR;
+ g[label="👤 مهمان"];u[label="👤 کاربر"];a[label="حساب کاربری"];l[label="فهرست"];t[label="کار"];o[label="کارهای عقب‌افتاده"];
+ g->a[label="۱. ثبت‌نام می‌کند"];g->a[label="۲. وارد می‌شود"];u->a[label="۳. خارج می‌شود"];
+ u->l[label="۴. ایجاد می‌کند"];u->l[label="۵. مشاهده می‌کند"];u->l[label="۶. خالی را حذف می‌کند"];
+ u->t[label="۷. به فهرست اضافه می‌کند"];u->t[label="۸. مشاهده می‌کند"];u->t[label="۹. ویرایش می‌کند"];u->t[label="۱۰. وضعیت را تغییر می‌دهد"];u->t[label="۱۱. با تأیید حذف می‌کند"];u->o[label="۱۲. مشاهده می‌کند"];}

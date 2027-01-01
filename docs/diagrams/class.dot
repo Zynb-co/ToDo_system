@@ -1,0 +1,12 @@
+digraph G{graph[fontname="DejaVu Sans",nodesep=0.3];node[fontname="DejaVu Sans",fontsize=11,shape=box];edge[fontname="DejaVu Sans",fontsize=10]; node[shape=record];rankdir=LR;
+ ConsoleApp[label="{ConsoleApp|+run()}"];
+ AccountService[label="{AccountService|+register(String,String): User\l+login(String,String): User\l}"];
+ TaskListService[label="{TaskListService|+create(long,String): TaskList\l+all(long): List\l+remaining(long,long): long\l+delete(long,long)\l+owned(long,long): TaskList\l}"];
+ TaskService[label="{TaskService|+add(long,long,String,Priority,LocalDate): Task\l+inList(long,long): List\l+edit(long,long,String,Priority,LocalDate,boolean)\l+setCompleted(long,long,boolean)\l+delete(long,long)\l+requireOwned(long,long)\l+overdue(long,LocalDate): List\l}"];
+ PH[label="{«interface»\nPasswordHasher|+hash()\l+verify()\l}"];P2[label="Pbkdf2PasswordHasher"];
+ UR[label="{«interface»\nUserRepository|+findByUsername()\l+findById()\l+save()\l}"];
+ LR[label="{«interface»\nListRepository|+findById()\l+findByOwner()\l+existsByOwnerAndName()\l+save()\l+delete()\l}"];
+ TR[label="{«interface»\nTaskRepository|+findById()\l+findByList()\l+findByOwner()\l+save()\l+delete()\l}"];
+ {rank=same;UR;LR;TR;PH}
+ ConsoleApp->{AccountService TaskListService TaskService};AccountService->{UR PH};TaskListService->{LR TR};TaskService->{TR TaskListService};
+ edge[arrowhead=empty,style=dashed,dir=back,arrowtail=empty,arrowhead=none];PH->P2;UR->InMemoryUserRepository;LR->InMemoryListRepository;TR->InMemoryTaskRepository;}

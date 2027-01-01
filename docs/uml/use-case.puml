@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+actor Guest as G
+actor User as U
+rectangle "To-Do List" {
+ usecase "Register" as UC1
+ usecase "Login" as UC2
+ usecase "Logout" as UC3
+ usecase "Create list" as UC4
+ usecase "View lists" as UC5
+ usecase "Delete empty list" as UC6
+ usecase "Add task" as UC7
+ usecase "View list tasks" as UC8
+ usecase "Edit incomplete task" as UC9
+ usecase "Change task status" as UC10
+ usecase "Delete task" as UC11
+ usecase "View overdue tasks" as UC12
+}
+G --> UC1
+G --> UC2
+U --> UC3
+U --> UC4
+U --> UC5
+U --> UC6
+U --> UC7
+U --> UC8
+U --> UC9
+U --> UC10
+U --> UC11
+U --> UC12
+@enduml

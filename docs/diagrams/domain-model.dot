@@ -1,0 +1,6 @@
+digraph G{graph[fontname="DejaVu Sans",nodesep=0.3];node[fontname="DejaVu Sans",fontsize=11,shape=box];edge[fontname="DejaVu Sans",fontsize=10]; node[shape=record];rankdir=TB;nodesep=0.15;
+ User[label="{«entity» User|-id: long\l-username: String\l-passwordHash: String\l|+id(); username(); passwordHash()\l}"];
+ TaskList[label="{«entity» TaskList|-id: long\l-ownerId: long\l-name: String\l|+id(); ownerId(); name()\l}"];
+ Task[label="{«entity» Task|-id, ownerId, listId: long\l-title: String\l-priority: Priority\l-dueDate: LocalDate [0..1]\l-completed: boolean\l|+update(String,Priority,LocalDate): void\l+setCompleted(boolean): void\l}"];
+ Priority[label="{«enum» Priority|LOW\lMEDIUM\lHIGH\l}"];
+ edge[arrowhead=none];User->TaskList[taillabel="1",headlabel="0..*"];TaskList->Task[taillabel="1",headlabel="0..*"];Task->Priority[arrowhead=vee];}

@@ -1,0 +1,7 @@
+@startuml
+object "user1:User" as U { id=1; username=zahra }
+object "list1:TaskList" as L { id=1; ownerId=1; name=University }
+object "task1:Task" as T { id=1; ownerId=1; listId=1; title=Submit assignment; priority=HIGH; completed=false }
+U -- L
+L -- T
+@enduml

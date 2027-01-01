@@ -1,0 +1,97 @@
+@startuml
+skinparam classAttributeIconSize 0
+package domain {
+ class User {
+  -id: long
+  -username: String
+  -passwordHash: String
+  +id(): long
+  +username(): String
+  +passwordHash(): String
+ }
+ class TaskList {
+  -id: long
+  -ownerId: long
+  -name: String
+  +id(): long
+  +ownerId(): long
+  +name(): String
+ }
+ class Task {
+  -id: long
+  -ownerId: long
+  -listId: long
+  -title: String
+  -priority: Priority
+  -dueDate: LocalDate
+  -completed: boolean
+  +update(title: String, priority: Priority, dueDate: LocalDate): void
+  +setCompleted(value: boolean): void
+ }
+ enum Priority { LOW; MEDIUM; HIGH }
+}
+package service {
+ class AccountService {
+  +register(username: String, password: String): User
+  +login(username: String, password: String): User
+ }
+ class TaskListService {
+  +create(ownerId: long, name: String): TaskList
+  +all(ownerId: long): List<TaskList>
+  +remaining(ownerId: long, listId: long): long
+  +delete(ownerId: long, listId: long): void
+  +owned(ownerId: long, listId: long): TaskList
+ }
+ class TaskService {
+  +add(ownerId: long, listId: long, title: String, priority: Priority, due: LocalDate): Task
+  +inList(ownerId: long, listId: long): List<Task>
+  +edit(ownerId: long, taskId: long, title: String, priority: Priority, due: LocalDate, removeDue: boolean): void
+  +setCompleted(ownerId: long, taskId: long, completed: boolean): void
+  +delete(ownerId: long, taskId: long): void
+  +requireOwned(ownerId: long, taskId: long): void
+  +overdue(ownerId: long, today: LocalDate): List<Task>
+ }
+ interface PasswordHasher {
+  +hash(password: String): String
+  +verify(password: String, encoded: String): boolean
+ }
+}
+package repository {
+ interface UserRepository {
+  +findByUsername(username: String): Optional<User>
+  +findById(id: long): Optional<User>
+  +save(user: User): User
+ }
+ interface ListRepository {
+  +findById(id: long): Optional<TaskList>
+  +findByOwner(ownerId: long): List<TaskList>
+  +existsByOwnerAndName(ownerId: long, name: String): boolean
+  +save(list: TaskList): TaskList
+  +delete(id: long): void
+ }
+ interface TaskRepository {
+  +findById(id: long): Optional<Task>
+  +findByList(listId: long): List<Task>
+  +findByOwner(ownerId: long): List<Task>
+  +save(task: Task): Task
+  +delete(id: long): void
+ }
+ class InMemoryUserRepository
+ class DataAccessException
+ class InMemoryListRepository
+ class InMemoryTaskRepository
+}
+AccountService --> UserRepository
+AccountService --> PasswordHasher
+class Pbkdf2PasswordHasher
+Pbkdf2PasswordHasher ..|> PasswordHasher
+TaskListService --> ListRepository
+TaskListService --> TaskRepository
+TaskService --> TaskRepository
+TaskService --> TaskListService
+InMemoryUserRepository ..|> UserRepository
+InMemoryListRepository ..|> ListRepository
+InMemoryTaskRepository ..|> TaskRepository
+User "1" -- "0..*" TaskList : owns
+TaskList "1" o-- "0..*" Task : contains
+@enduml

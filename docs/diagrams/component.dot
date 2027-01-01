@@ -1,0 +1,2 @@
+digraph G{graph[fontname="DejaVu Sans",nodesep=0.3];node[fontname="DejaVu Sans",fontsize=11,shape=box];edge[fontname="DejaVu Sans",fontsize=10]; node[shape=component];
+ CLI->Service;Service->"Repository interfaces";"InMemory repositories"->"Repository interfaces"[style=dashed,arrowhead=empty];Service->Domain;"InMemory repositories"->Domain;}

@@ -1,0 +1,2 @@
+digraph G{graph[fontname="DejaVu Sans",nodesep=0.3];node[fontname="DejaVu Sans",fontsize=11,shape=box];edge[fontname="DejaVu Sans",fontsize=10]; rankdir=LR;node[shape=record];edge[arrowhead=none];
+ u[label="{u1: User|id=1\lusername=\"ali\"\l}"];l[label="{l1: TaskList|id=1\lownerId=1\lname=\"Work\"\l}"];t[label="{t1: Task|id=1\lownerId=1\llistId=1\ltitle=\"T1\"\lpriority=HIGH\ldueDate=null\lcompleted=false\l}"];u->l->t;}
